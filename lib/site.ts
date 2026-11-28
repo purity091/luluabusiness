@@ -1,0 +1,12 @@
+export const siteName = "لؤلؤة الأعمال";
+export const siteDescription =
+  "حلول النقل والخدمات اللوجستية للشركات والأنشطة التجارية في المملكة العربية السعودية، من الاستلام إلى الوجهة.";
+
+const configuredUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : undefined) ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://lulu-business.vercel.app");
+
+export const siteUrl = configuredUrl.replace(/\/$/, "");
