@@ -204,6 +204,71 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* OFFICIAL COMMERCIAL REGISTRATION & LEGAL ENTITY */}
+      <section className="light-section">
+        <div className="section-header-split">
+          <div className="header-right">
+            <h2 className="section-heading-light">
+              البيانات الرسمية والكيان القانوني
+            </h2>
+          </div>
+          <div className="header-left">
+            <p className="header-desc">
+              بيانات التسجيل التجاري الرسمية المعتمدة لدى وزارة التجارة والجهات الرقابية بالمملكة العربية السعودية.
+            </p>
+          </div>
+        </div>
+
+        <div className="about-cr-banner">
+          <div className="about-cr-qr-side">
+            <img
+              src="/cr-qr-code.png"
+              alt="رمز السجل التجاري"
+              className="about-cr-qr-img"
+              width={140}
+              height={155}
+            />
+            <span className="about-cr-qr-code-num">7041718227</span>
+          </div>
+
+          <div className="about-cr-info-side">
+            <span className="about-cr-badge">سجل تجاري نشط ومعتمد</span>
+            <h3 className="about-cr-name">مؤسسة لؤلؤة الاعمال للخدمات اللوجستية</h3>
+            <div className="about-cr-meta-list">
+              <div className="about-cr-meta-item">
+                <span>الرقم الوطني الموحد:</span>
+                <strong>7041718227</strong>
+              </div>
+              <div className="about-cr-meta-item">
+                <span>تاريخ الإصدار:</span>
+                <strong>15/09/2024 م</strong>
+              </div>
+              <div className="about-cr-meta-item">
+                <span>نوع الكيان:</span>
+                <strong>مؤسسة</strong>
+              </div>
+              <div className="about-cr-meta-item">
+                <span>الجهة المسجلة:</span>
+                <strong>وزارة التجارة - المركز السعودي للأعمال</strong>
+              </div>
+            </div>
+            <div className="about-cr-actions">
+              <Link className="btn-gold" href="/compliance">
+                تفاصيل التراخيص والاعتمادات <span>↖</span>
+              </Link>
+              <a
+                href="/cr-certificate.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-text-underline"
+              >
+                معاينة الشهادة الرسمية <span>↖</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CALL TO ACTION */}
       <section className="statement-section">
         <div className="statement-grid">

@@ -6,71 +6,8 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "التراخيص والامتثال النظامي | لؤلؤة الأعمال",
   description:
-    "استعراض التراخيص الرسمية والامتثال للأنظمة واللوائح المعتمدة في المملكة العربية السعودية: الهيئة العامة للنقل، منصة وصل، وهيئة الغذاء والدواء.",
+    "بيانات السجل التجاري المعتمد لدى وزارة التجارة والامتثال للأنظمة واللوائح المعتمدة في المملكة العربية السعودية.",
 };
-
-const licenses = [
-  {
-    authority: "الهيئة العامة للنقل (TGA)",
-    title: "ترخيص وسيط شحن ونقل بضائع على الطرق البرية",
-    licenseNo: "TGA-LOG-1447-0921",
-    status: "ساري ومعتمد",
-    desc: "ممارسة نشاط نقل البضائع وتوجيه المركبات ونقل وتوصيل الطرود داخل مدن المملكة وبينها وفق اللائحة التنفيذية المنظمة لنشاط نقل البضائع ووسطاء الشحن.",
-    details: [
-      "إصدار بطاقات تشغيل معتمدة لكافة مركبات الأسطول",
-      "إصدار وثائق النقل وبوالص الشحن الإلكترونية المعتمدة",
-      "التزام تام بأوزان وأبعاد الشاحنات المحددة نظاماً",
-    ],
-  },
-  {
-    authority: "منصة وصل (WASL Platform)",
-    title: "اعتماد الربط التقني اللحظي للمركبات والسائقين",
-    licenseNo: "WASL-INTEG-2026-904",
-    status: "ربط تقني نشط 100%",
-    desc: "ارتباط إلكتروني إلزامي مع الهيئة العامة للنقل لمراقبة وتتبع حركة الشاحنات وساعات قيادة السائقين، وضبط أجهزة التتبع الآلي ودرجات الحرارة.",
-    details: [
-      "متابعة حية للسرعة ومسارات الطرق المعتمدة",
-      "تأكيد صلاحية رخص وبطاقات السائقين لحظة بلحظة",
-      "إرسال قراءات التبريد والتجميد بشكل آلي ومستمر",
-    ],
-  },
-  {
-    authority: "الهيئة العامة للغذاء والدواء (SFDA)",
-    title: "تصريح نقل وتوزيع المنتجات الغذائية والدوائية",
-    licenseNo: "SFDA-TRANS-2026-443",
-    status: "مطابق للاشتراطات الفنية",
-    desc: "استيفاء متطلبات النقل الآمن للأغذية والأدوية والمكملات والمستحضرات الطبية وفق دليل التوزيع الجيد واشتراطات سلاسل التبريد والتجميد.",
-    details: [
-      "فحص دوري لعوازل الحاويات ووحدات التبريد",
-      "بروتوكولات التطهير والتعقيم المعتمدة",
-      "معايرة أجهزة قياس الحرارة والرطوبة (Calibrated Sensors)",
-    ],
-  },
-  {
-    authority: "وزارة التجارة (Ministry of Commerce)",
-    title: "سجل تجاري نظامي للخدمات اللوجستية والنقل",
-    licenseNo: "1010000000",
-    status: "سجل تجاري نشط",
-    desc: "تسجيل رسمي بممارسة أنشطة النقل البري للبضائع، الخدمات اللوجستية المساندة، التخزين، وإدارة سلاسل الإمداد للشركات والمؤسسات.",
-    details: [
-      "كيان تجاري مسجل وموثق بالمركز السعودي للأعمال",
-      "التزام بنظام الشركات وقواعد المعاملات التجارية بالمملكة",
-      "تطبيق الشفافية الإفصاحية في كافة العقود المبرمة",
-    ],
-  },
-  {
-    authority: "هيئة الزكاة والضريبة والجمارك (ZATCA)",
-    title: "شهادة الامتثال الضريبي والفوترة الإلكترونية (فاتورة)",
-    licenseNo: "300000000000003",
-    status: "ممتثل لمنظومة الفوترة الإلكترونية",
-    desc: "إصدار فواتير ضريبية إلكترونية متوافقة مع المرحلة الثانية (مرحلة الربط والتكامل) لمنظومة الفاتورة الإلكترونية السعودية.",
-    details: [
-      "فواتير ضريبية معتمدة برمز الاستجابة السريعة (QR Code)",
-      "وضوح الحسابات والتعاملات المالية مع قطاع الأعمال (B2B)",
-      "شهادة تسجيل سارية لضريبة القيمة المضافة (VAT)",
-    ],
-  },
-];
 
 export default function CompliancePage() {
   return (
@@ -81,9 +18,7 @@ export default function CompliancePage() {
         <div className="subpage-hero-inner">
           <h1 className="subpage-title">التراخيص والامتثال النظامي</h1>
           <p className="subpage-description">
-            سجل التراخيص والاعتمادات الرسمية لشركة لؤلؤة الأعمال للخدمات اللوجستية،
-            وامتثالها للأنظمة واللوائح الصادرة عن الهيئة العامة للنقل والجهات
-            الرقابية في المملكة العربية السعودية.
+            بيانات التسجيل التجاري والامتثال للأنظمة واللوائح الصادرة عن وزارة التجارة والجهات الرقابية في المملكة العربية السعودية.
           </p>
         </div>
       </section>
@@ -91,67 +26,106 @@ export default function CompliancePage() {
       {/* COMPLIANCE PILLARS RAIL */}
       <div className="feature-rail">
         <div className="rail-item">
-          <strong className="rail-num">TGA</strong>
-          <span>ترخيص هيئة النقل ساري</span>
+          <strong className="rail-num">سجل تجاري</strong>
+          <span>موثق بالمركز السعودي للأعمال</span>
         </div>
         <div className="rail-item">
-          <strong className="rail-num">وصل</strong>
-          <span>ارتباط تقني فوري نشط</span>
+          <strong className="rail-num">7041718227</strong>
+          <span>الرقم الوطني الموحد نشط</span>
         </div>
         <div className="rail-item">
-          <strong className="rail-num">SFDA</strong>
-          <span>مطابقة الغذاء والدواء</span>
+          <strong className="rail-num">وزارة التجارة</strong>
+          <span>شهادة إلكترونية رسمية</span>
         </div>
         <div className="rail-item">
-          <strong className="rail-num">ZATCA</strong>
-          <span>فوترة إلكترونية معتمدة</span>
+          <strong className="rail-num">تحقق فوري</strong>
+          <span>رمز QR معتمد حكومياً</span>
         </div>
       </div>
 
-      {/* LICENSES LIST */}
-      <section className="light-section">
-        <div className="section-header-split">
-          <div className="header-right">
-            <h2 className="section-heading-light">
-              سجل التراخيص والاعتمادات الرسمية
-            </h2>
-          </div>
-          <div className="header-left">
-            <p className="header-desc">
-              بيانات التراخيص النظامية التي تخضع لها عملياتنا التشغيلية وفق المعايير
-              واللوائح الوطنية المعتمدة.
-            </p>
-          </div>
-        </div>
-
-        <div className="compliance-grid">
-          {licenses.map((lic, idx) => (
-            <div className="compliance-card" key={idx}>
-              <div className="compliance-card-header">
-                <div>
-                  <span className="compliance-authority">{lic.authority}</span>
-                  <h3 className="compliance-title">{lic.title}</h3>
-                </div>
-                <div className="compliance-status-badge">{lic.status}</div>
-              </div>
-
-              <div className="compliance-reg-row">
-                <span>رقم الترخيص / التسجيل:</span>
-                <strong>{lic.licenseNo}</strong>
-              </div>
-
-              <p className="compliance-desc">{lic.desc}</p>
-
-              <div className="compliance-details-list">
-                {lic.details.map((d, dIdx) => (
-                  <div className="compliance-detail-item" key={dIdx}>
-                    <span className="bullet">✓</span>
-                    <span>{d}</span>
-                  </div>
-                ))}
+      {/* OFFICIAL COMMERCIAL REGISTRATION CERTIFICATE & QR VERIFICATION */}
+      <section className="statement-section" id="cr-verification">
+        <div className="cr-cert-container">
+          <div className="cr-cert-showcase">
+            {/* Right: QR Code & Verification Box */}
+            <div className="cr-cert-qr-pane">
+              <div className="cr-qr-card">
+                <span className="cr-qr-badge-top">البيانات الأساسية للسجل التجاري</span>
+                <img
+                  src="/cr-qr-code.png"
+                  alt="رمز التحقق الإلكتروني من السجل التجاري - وزارة التجارة"
+                  className="cr-qr-main-img"
+                  width={200}
+                  height={220}
+                />
+                <span className="cr-qr-id-num">7041718227</span>
+                <p className="cr-qr-hint">
+                  امسح الرمز بكاميرا الجوال للتحقق المباشر من صحة السجل عبر بوابة وزارة التجارة
+                </p>
               </div>
             </div>
-          ))}
+
+            {/* Left: Official Certificate Data */}
+            <div className="cr-cert-details-pane">
+              <div className="cr-gov-header">
+                <div className="cr-gov-flag">
+                  <span className="cr-gov-dept">المملكة العربية السعودية</span>
+                  <span className="cr-gov-name">وزارة التجارة • شهادة السجل التجاري</span>
+                </div>
+                <div className="cr-live-status">
+                  <span className="cr-status-dot" />
+                  <span>حالة السجل: نشط</span>
+                </div>
+              </div>
+
+              <h2 className="cr-company-title">
+                مؤسسة لؤلؤة الاعمال للخدمات اللوجستية
+              </h2>
+
+              <div className="cr-specs-grid">
+                <div className="cr-spec-box">
+                  <span className="cr-spec-label">الرقم الوطني الموحد (السجل التجاري)</span>
+                  <strong className="cr-spec-val highlight-gold">7041718227</strong>
+                </div>
+
+                <div className="cr-spec-box">
+                  <span className="cr-spec-label">تاريخ الإصدار</span>
+                  <strong className="cr-spec-val">15/09/2024 م</strong>
+                </div>
+
+                <div className="cr-spec-box">
+                  <span className="cr-spec-label">نوع الكيان</span>
+                  <strong className="cr-spec-val">مؤسسة</strong>
+                </div>
+
+                <div className="cr-spec-box">
+                  <span className="cr-spec-label">حالة القيد</span>
+                  <strong className="cr-spec-val cr-status-green">نشط ومحدث نظاماً</strong>
+                </div>
+
+                <div className="cr-spec-box cr-spec-full">
+                  <span className="cr-spec-label">الأنشطة المرخصة</span>
+                  <strong className="cr-spec-val">
+                    النقل البري للبضائع، الخدمات اللوجستية المساندة، التخزين وإدارة سلاسل الإمداد وتوجيه المركبات
+                  </strong>
+                </div>
+              </div>
+
+              <div className="cr-actions-group">
+                <a
+                  href="/cr-certificate.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold"
+                >
+                  معاينة شهادة السجل التجاري الرسمية <span>↖</span>
+                </a>
+                <span className="cr-auth-badge">
+                  سجل تجاري إلكتروني موثق من المركز السعودي للأعمال
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

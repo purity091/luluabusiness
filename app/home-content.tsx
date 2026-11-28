@@ -141,6 +141,7 @@ const saudiCities = [
 export default function HomeContent() {
   const [quoteType, setQuoteType] = useState<"single" | "corporate">("single");
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const [formData, setFormData] = useState({
     companyName: "",
     contactPerson: "",
@@ -153,9 +154,57 @@ export default function HomeContent() {
     details: "",
   });
 
+  const serviceLabels: Record<string, string> = {
+    cold: "النقل والتوصيل المبرد والمجمد (-18° إلى +4°)",
+    dry: "النقل والتوصيل الجاف والشحن العام (تريلات وديانات)",
+    food: "توصيل الطعام والمطابخ السحابية",
+    parcels: "شحن الطرود والميل الأخير (تجارة إلكترونية)",
+    medical: "نقل الأدوية والمعدات الطبية",
+  };
+
+  const frequencyLabels: Record<string, string> = {
+    daily: "رحلات يومية منتظمة",
+    weekly: "رحلات أسبوعية مجدولة",
+    monthly: "عقد تشغيل شهري / سنوي",
+    dedicated: "أسطول وسائقون مخصصون",
+  };
+
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
+
+    const quoteTypeLabel =
+      quoteType === "corporate" ? "عقد تشغيل دوري للشركات" : "طلب شحنة محددة";
+
+    const frequencyDisplay =
+      frequencyLabels[formData.frequency] || formData.frequency;
+
+    const messageLines = [
+      "السلام عليكم ورحمة الله وبركاته،",
+      "أود طلب تسعيرة واستعلام عن خدمات النقل اللوجستي لدى مؤسسة لؤلؤة الأعمال:",
+      "",
+      `• نوع الطلب: ${quoteTypeLabel}`,
+      `• اسم المنشأة / العميل: ${formData.companyName}`,
+      formData.contactPerson ? `• الشخص المسؤول: ${formData.contactPerson}` : "",
+      `• رقم الجوال للتواصل: ${formData.phone}`,
+      formData.email ? `• البريد الإلكتروني: ${formData.email}` : "",
+      `• نوع الخدمة المطلوبة: ${serviceLabels[formData.serviceType] || formData.serviceType}`,
+      `• مسار الرحلة: من ${formData.pickupCity} إلى ${formData.destinationCity}`,
+      frequencyDisplay ? `• وتيرة الشحن / الموعد: ${frequencyDisplay}` : "",
+      formData.details ? `• تفاصيل الحمولة والمتطلبات: ${formData.details}` : "",
+      "",
+      "شكراً لكم، بانتظار إفادتكم بالعرض المناسب.",
+    ]
+      .filter((line) => line !== "")
+      .join("\n");
+
+    const targetUrl = `https://wa.me/966534565610?text=${encodeURIComponent(messageLines)}`;
+    setWhatsappUrl(targetUrl);
     setSubmitted(true);
+
+    // Redirect or open WhatsApp directly
+    if (typeof window !== "undefined") {
+      window.open(targetUrl, "_blank");
+    }
   }
 
   function handleChange(
@@ -485,10 +534,20 @@ export default function HomeContent() {
 
             <div className="tga-contact-box" style={{ marginTop: "24px" }}>
               <p>
-                <strong>الرقم الموحد لخدمة العملاء:</strong> 920000000
+                <strong>الواتساب والتواصل المباشر:</strong>{" "}
+                <a
+                  href="https://wa.me/966534565610"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  dir="ltr"
+                  className="text-gold"
+                  style={{ fontWeight: "700" }}
+                >
+                  +966 53 456 5610
+                </a>
               </p>
               <p>
-                <strong>البريد الإلكتروني للشركات:</strong> business@lulubusiness.sa
+                <strong>البريد الإلكتروني للشركات:</strong> support@lulubusiness.sa
               </p>
             </div>
           </div>
@@ -520,8 +579,22 @@ export default function HomeContent() {
               {submitted ? (
                 <div className="submission-summary">
                   <div className="summary-icon">✓</div>
-                  <h3 className="summary-title">تم استلام طلب التسعيرة بنجاح</h3>
-                  <div className="summary-box">
+                  <h3 className="summary-title">تم تجهيز طلبك وتحويله إلى واتساب</h3>
+                  <p style={{ color: "rgba(6, 36, 59, 0.75)", fontSize: "14px", marginTop: "8px" }}>
+                    يتم الآن فتح تطبيق واتساب للتواصل الفوري مع مسؤولي التشغيل على الرقم <strong>+966 53 456 5610</strong>
+                  </p>
+
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-whatsapp-direct"
+                  >
+                    <span>فتح محادثة واتساب الآن</span>
+                    <span>💬</span>
+                  </a>
+
+                  <div className="summary-box" style={{ marginTop: "20px" }}>
                     <p>
                       <strong>نوع الطلب:</strong>{" "}
                       {quoteType === "corporate"
@@ -536,12 +609,12 @@ export default function HomeContent() {
                       <strong>رقم الهاتف:</strong> {formData.phone}
                     </p>
                     <p>
-                      <strong>مسار الرحلة:</strong> من {formData.pickupCity} إلى{" "}
-                      {formData.destinationCity}
+                      <strong>نوع الخدمة:</strong>{" "}
+                      {serviceLabels[formData.serviceType] || formData.serviceType}
                     </p>
                     <p>
-                      <strong>الحالة:</strong> جاري مراجعة النطاق التشغيلي
-                      والتواصل معك بالعرض النهائي.
+                      <strong>مسار الرحلة:</strong> من {formData.pickupCity} إلى{" "}
+                      {formData.destinationCity}
                     </p>
                   </div>
                   <button

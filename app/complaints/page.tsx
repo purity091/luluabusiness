@@ -117,9 +117,19 @@ export default function ComplaintsPage() {
 
             <div className="quote-checklist">
               <div className="quote-check-item">
-                <span className="step-num-gold">📞</span>
+                <span className="step-num-gold">💬</span>
                 <div>
-                  <strong>الرقم الموحد:</strong> 920000000 (من 8 ص إلى 10 م)
+                  <strong>واتساب وتواصل الشكاوى والاستفسارات:</strong>{" "}
+                  <a
+                    href="https://wa.me/966534565610"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    dir="ltr"
+                    className="text-gold"
+                    style={{ fontWeight: "700" }}
+                  >
+                    +966 53 456 5610
+                  </a>
                 </div>
               </div>
               <div className="quote-check-item">
@@ -177,6 +187,17 @@ export default function ComplaintsPage() {
                       عمل
                     </p>
                   </div>
+                  <a
+                    href={`https://wa.me/966534565610?text=${encodeURIComponent(
+                      `السلام عليكم، أود متابعة تذكرة الشكوى رقم (${ticketId}) المقدمة باسم: ${formData.name}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-whatsapp-direct"
+                  >
+                    <span>متابعة التذكرة عبر واتساب</span>
+                    <span>💬</span>
+                  </a>
                   <button
                     className="btn-edit"
                     type="button"
