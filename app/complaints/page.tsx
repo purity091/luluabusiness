@@ -21,6 +21,22 @@ export default function ComplaintsPage() {
     const generatedId = "TKT-" + Math.floor(100000 + Math.random() * 900000);
     setTicketId(generatedId);
     setSubmitted(true);
+
+    const waMsg = [
+      `السلام عليكم، أود تسجيل ومتابعة تذكرة الشكوى رقم (${generatedId})`,
+      `• الاسم: ${formData.name}`,
+      `• رقم التواصل: ${formData.phone}`,
+      formData.email ? `• البريد: ${formData.email}` : "",
+      formData.shipmentNumber ? `• رقم الشحنة / البوليصة: ${formData.shipmentNumber}` : "",
+      `• نص الشكوى / الملاحظة: ${formData.message}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const targetUrl = `https://wa.me/966534565610?text=${encodeURIComponent(waMsg)}`;
+    if (typeof window !== "undefined") {
+      window.location.href = targetUrl;
+    }
   }
 
   function handleChange(

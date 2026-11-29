@@ -201,9 +201,9 @@ export default function HomeContent() {
     setWhatsappUrl(targetUrl);
     setSubmitted(true);
 
-    // Redirect or open WhatsApp directly
+    // Direct redirect to WhatsApp
     if (typeof window !== "undefined") {
-      window.open(targetUrl, "_blank");
+      window.location.href = targetUrl;
     }
   }
 
@@ -276,7 +276,7 @@ export default function HomeContent() {
 
             {/* Actions */}
             <div className="hero-buttons">
-              <a className="btn-gold" href="#quote-form">
+              <a className="btn-gold" href="#contact">
                 <span>اطلب تسعيرة</span>
                 <span className="btn-arrow">↖</span>
               </a>
@@ -359,7 +359,7 @@ export default function HomeContent() {
                 <Link className="card-link" href={srv.link}>
                   تفاصيل الخدمة <span>↖</span>
                 </Link>
-                <a className="arrow-link" href="#quote-form">
+                <a className="arrow-link" href="#contact">
                   طلب تسعيرة <span>↖</span>
                 </a>
               </div>
@@ -428,7 +428,7 @@ export default function HomeContent() {
             وضوح التفاصيل والوثائق الرسمية يقلل المفاجآت ويجعل التنسيق اللوجستي
             أكثر كفاءة وأماناً.
           </span>
-          <a className="arrow-link arrow-link--light" href="#quote-form">
+          <a className="arrow-link arrow-link--light" href="#contact">
             ابدأ طلبك الآن <span>↖</span>
           </a>
         </div>
@@ -487,7 +487,7 @@ export default function HomeContent() {
             </div>
 
             <div style={{ marginTop: "28px" }}>
-              <a className="btn-gold" href="#quote-form">
+              <a className="btn-gold" href="#contact">
                 استفسر عن مسار محدد <span>↖</span>
               </a>
             </div>
@@ -496,7 +496,7 @@ export default function HomeContent() {
       </section>
 
       {/* SMART B2B QUOTE FORM */}
-      <section className="contact-section" id="quote-form">
+      <section className="contact-section" id="contact">
         <div className="contact-layout">
           {/* Right Column: Heading & Value Prop */}
           <div className="contact-header-col">

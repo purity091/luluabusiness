@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
+  const [careDropdown, setCareDropdown] = useState(false);
   const pathname = usePathname();
 
   const isCurrent = (href: string) => {
@@ -33,8 +34,9 @@ export default function Header() {
           />
         </Link>
 
-        {/* Navigation in Center */}
+        {/* Navigation in Center (Logically ordered for logistics business) */}
         <nav className={`nav ${menuOpen ? "nav--open" : ""}`}>
+          {/* 1. الرئيسية */}
           <Link
             href="/"
             className={isCurrent("/") ? "nav-link--active" : ""}
@@ -43,6 +45,7 @@ export default function Header() {
             الرئيسية
           </Link>
 
+          {/* 2. الخدمات اللوجستية */}
           <div
             className="nav-dropdown-wrapper"
             onMouseEnter={() => setServicesDropdown(true)}
@@ -55,7 +58,7 @@ export default function Header() {
               }`}
               onClick={() => setMenuOpen(false)}
             >
-              الخدمات اللوجستية
+              خدماتنا اللوجستية
               <span className="dropdown-caret">▾</span>
             </Link>
 
@@ -65,13 +68,22 @@ export default function Header() {
               }`}
             >
               <Link
-                href="/services/food-delivery"
+                href="/services/cold-chain"
                 onClick={() => {
                   setServicesDropdown(false);
                   setMenuOpen(false);
                 }}
               >
-                توصيل الطعام والمطابخ السحابية
+                النقل والتوصيل المبرد والمجمد
+              </Link>
+              <Link
+                href="/services/dry-delivery"
+                onClick={() => {
+                  setServicesDropdown(false);
+                  setMenuOpen(false);
+                }}
+              >
+                النقل والتوصيل الجاف والشحن العام
               </Link>
               <Link
                 href="/services/parcel-delivery"
@@ -83,6 +95,15 @@ export default function Header() {
                 توصيل الطرود والميل الأخير
               </Link>
               <Link
+                href="/services/food-delivery"
+                onClick={() => {
+                  setServicesDropdown(false);
+                  setMenuOpen(false);
+                }}
+              >
+                توصيل الطعام والمطابخ السحابية
+              </Link>
+              <Link
                 href="/services/medical-delivery"
                 onClick={() => {
                   setServicesDropdown(false);
@@ -91,35 +112,19 @@ export default function Header() {
               >
                 توصيل الأدوية والمعدات الطبية
               </Link>
-              <Link
-                href="/services/cold-chain"
-                onClick={() => {
-                  setServicesDropdown(false);
-                  setMenuOpen(false);
-                }}
-              >
-                النقل والتوصيل المبرد
-              </Link>
-              <Link
-                href="/services/dry-delivery"
-                onClick={() => {
-                  setServicesDropdown(false);
-                  setMenuOpen(false);
-                }}
-              >
-                النقل والتوصيل الجاف
-              </Link>
             </div>
           </div>
 
+          {/* 3. عن المؤسسة */}
           <Link
             href="/about"
             className={isCurrent("/about") ? "nav-link--active" : ""}
             onClick={() => setMenuOpen(false)}
           >
-            من نحن
+            عن المؤسسة
           </Link>
 
+          {/* 4. التراخيص والامتثال */}
           <Link
             href="/compliance"
             className={isCurrent("/compliance") ? "nav-link--active" : ""}
@@ -128,20 +133,55 @@ export default function Header() {
             التراخيص والامتثال
           </Link>
 
-          <Link
-            href="/consumer-rights"
-            className={isCurrent("/consumer-rights") ? "nav-link--active" : ""}
-            onClick={() => setMenuOpen(false)}
+          {/* 5. العناية بالمستفيدين */}
+          <div
+            className="nav-dropdown-wrapper"
+            onMouseEnter={() => setCareDropdown(true)}
+            onMouseLeave={() => setCareDropdown(false)}
           >
-            حقوق المستفيدين
-          </Link>
+            <span
+              className={`nav-dropdown-trigger ${
+                isCurrent("/consumer-rights") || isCurrent("/complaints")
+                  ? "nav-link--active"
+                  : ""
+              }`}
+            >
+              العناية بالمستفيدين
+              <span className="dropdown-caret">▾</span>
+            </span>
 
+            <div
+              className={`nav-dropdown-menu ${
+                careDropdown ? "dropdown-open" : ""
+              }`}
+            >
+              <Link
+                href="/consumer-rights"
+                onClick={() => {
+                  setCareDropdown(false);
+                  setMenuOpen(false);
+                }}
+              >
+                حقوق والتزامات المستفيدين
+              </Link>
+              <Link
+                href="/complaints"
+                onClick={() => {
+                  setCareDropdown(false);
+                  setMenuOpen(false);
+                }}
+              >
+                تقديم شكوى أو استفسار
+              </Link>
+            </div>
+          </div>
+
+          {/* 6. تواصل معنا */}
           <Link
-            href="/complaints"
-            className={isCurrent("/complaints") ? "nav-link--active" : ""}
+            href="/#contact"
             onClick={() => setMenuOpen(false)}
           >
-            الشكاوى والاستفسارات
+            تواصل معنا
           </Link>
         </nav>
 

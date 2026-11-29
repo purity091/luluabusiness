@@ -1095,6 +1095,7 @@ img {
   background-color: var(--paper);
   color: var(--ink);
   padding: 130px 8.3vw;
+  scroll-margin-top: 90px;
 }
 
 .contact-layout {

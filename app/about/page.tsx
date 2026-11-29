@@ -47,8 +47,8 @@ export default function AboutPage() {
             والامتثال التنظيمي والتشغيلي.
           </p>
           <div className="subpage-hero-actions">
-            <Link className="btn-gold" href="/compliance">
-              استعراض التراخيص والاعتمادات <span>↖</span>
+            <Link className="btn-gold" href="/#contact">
+              طلب تسعيرة وتواصل مباشر <span>↖</span>
             </Link>
             <Link className="link-text-underline" href="/services">
               استكشاف الخدمات اللوجستية <span>↓</span>
