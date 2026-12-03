@@ -44,8 +44,8 @@ export default function Footer() {
             </div>
             <div className="footer-contact-line">
               <span className="contact-label">البريد الإلكتروني:</span>
-              <a href="mailto:support@lulubusiness.sa" dir="ltr" className="contact-val">
-                support@lulubusiness.sa
+              <a href="mailto:sales@luluabusiness.com" dir="ltr" className="contact-val">
+                sales@luluabusiness.com
               </a>
             </div>
           </div>

@@ -158,7 +158,7 @@ export default function PrivacyPage() {
             <p>
               لممارسة أي من حقوقك أو تقديم أي استفسار يتعلق بسياسة الخصوصية، يمكنك
               التواصل مع مسؤول حماية البيانات عبر البريد الإلكتروني:{" "}
-              <strong>dpo@lulubusiness.sa</strong> أو عبر صفحة الشكاوى
+              <strong>sales@luluabusiness.com</strong> أو عبر صفحة الشكاوى
               والاستفسارات.
             </p>
           </div>

@@ -7,6 +7,8 @@ import Footer from "@/components/Footer";
 export default function ComplaintsPage() {
   const [submitted, setSubmitted] = useState(false);
   const [ticketId, setTicketId] = useState("");
+  const [submissionError, setSubmissionError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -16,26 +18,26 @@ export default function ComplaintsPage() {
     message: "",
   });
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const generatedId = "TKT-" + Math.floor(100000 + Math.random() * 900000);
-    setTicketId(generatedId);
-    setSubmitted(true);
-
-    const waMsg = [
-      `السلام عليكم، أود تسجيل ومتابعة تذكرة الشكوى رقم (${generatedId})`,
-      `• الاسم: ${formData.name}`,
-      `• رقم التواصل: ${formData.phone}`,
-      formData.email ? `• البريد: ${formData.email}` : "",
-      formData.shipmentNumber ? `• رقم الشحنة / البوليصة: ${formData.shipmentNumber}` : "",
-      `• نص الشكوى / الملاحظة: ${formData.message}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    const targetUrl = `https://wa.me/966534565610?text=${encodeURIComponent(waMsg)}`;
-    if (typeof window !== "undefined") {
-      window.location.href = targetUrl;
+    setIsSubmitting(true);
+    setSubmissionError("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "complaint", data: formData }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "تعذر إرسال الشكوى.");
+      setTicketId(result.reference || "");
+      setSubmitted(true);
+    } catch (error) {
+      setSubmissionError(
+        error instanceof Error ? error.message : "تعذر إرسال الشكوى. يرجى المحاولة مرة أخرى.",
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -151,7 +153,7 @@ export default function ComplaintsPage() {
               <div className="quote-check-item">
                 <span className="step-num-gold">✉️</span>
                 <div>
-                  <strong>البريد الإلكتروني للشكاوى:</strong> complaints@lulubusiness.sa
+                  <strong>البريد الإلكتروني للشكاوى:</strong> sales@luluabusiness.com
                 </div>
               </div>
               <div className="quote-check-item">
@@ -217,13 +219,21 @@ export default function ComplaintsPage() {
                   <button
                     className="btn-edit"
                     type="button"
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => {
+                      setSubmitted(false);
+                      setSubmissionError("");
+                    }}
                   >
                     تقديم طلب آخر
                   </button>
                 </div>
               ) : (
                 <form className="quote-form-element" onSubmit={handleSubmit}>
+                  {submissionError && (
+                    <p className="form-error" role="alert">
+                      {submissionError}
+                    </p>
+                  )}
                   <div className="form-grid-2">
                     <label className="form-label">
                       <span>الاسم أو المنشأة *</span>
@@ -306,8 +316,8 @@ export default function ComplaintsPage() {
                     <span className="required-legend">
                       الحقول المعلّمة * مطلوبة
                     </span>
-                    <button className="btn-gold-submit" type="submit">
-                      إرسال الشكوى <span>↖</span>
+                    <button className="btn-gold-submit" type="submit" disabled={isSubmitting}>
+                      {isSubmitting ? "جارٍ إرسال الشكوى..." : "إرسال الشكوى"} <span>↖</span>
                     </button>
                   </div>
                 </form>
