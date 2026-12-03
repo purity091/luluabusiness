@@ -1239,22 +1239,6 @@ img {
   transform: translateY(-1px);
 }
 
-.btn-gold-submit:disabled {
-  opacity: 0.65;
-  cursor: wait;
-  transform: none;
-}
-
-.form-error {
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  border: 1px solid #e6a3a3;
-  border-radius: 6px;
-  background: #fff3f3;
-  color: #a32121;
-  font-size: 13px;
-}
-
 .submission-summary {
   padding: 48px 36px;
   text-align: center;
@@ -3001,6 +2985,29 @@ img {
    ============================================================ */
 
 /* Direct WhatsApp Action Button */
+.btn-email-direct {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--gold);
+  color: var(--ink) !important;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 13px 26px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-top: 16px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(190, 145, 58, 0.3);
+}
+
+.btn-email-direct:hover {
+  background-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(190, 145, 58, 0.4);
+}
+
 .btn-whatsapp-direct {
   display: inline-flex;
   align-items: center;

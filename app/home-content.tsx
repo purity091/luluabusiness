@@ -141,10 +141,7 @@ const saudiCities = [
 export default function HomeContent() {
   const [quoteType, setQuoteType] = useState<"single" | "corporate">("single");
   const [submitted, setSubmitted] = useState(false);
-  const [whatsappUrl, setWhatsappUrl] = useState("");
-  const [submissionReference, setSubmissionReference] = useState("");
-  const [submissionError, setSubmissionError] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [emailUrl, setEmailUrl] = useState("");
   const [formData, setFormData] = useState({
     companyName: "",
     contactPerson: "",
@@ -172,10 +169,8 @@ export default function HomeContent() {
     dedicated: "أسطول وسائقون مخصصون",
   };
 
-  async function handleSubmit(e: FormEvent) {
+  function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmissionError("");
 
     const quoteTypeLabel =
       quoteType === "corporate" ? "عقد تشغيل دوري للشركات" : "طلب شحنة محددة";
@@ -202,32 +197,13 @@ export default function HomeContent() {
       .filter((line) => line !== "")
       .join("\n");
 
-    const targetUrl = `https://wa.me/966534565610?text=${encodeURIComponent(messageLines)}`;
-    setWhatsappUrl(targetUrl);
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "quote",
-          quoteType: quoteTypeLabel,
-          data: {
-            ...formData,
-            serviceType: serviceLabels[formData.serviceType] || formData.serviceType,
-            frequency: frequencyDisplay,
-          },
-        }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "تعذر إرسال الطلب.");
-      setSubmissionReference(result.reference || "");
-      setSubmitted(true);
-    } catch (error) {
-      setSubmissionError(
-        error instanceof Error ? error.message : "تعذر إرسال الطلب. يرجى المحاولة مرة أخرى.",
-      );
-    } finally {
-      setIsSubmitting(false);
+    const subject = `${quoteTypeLabel} — ${formData.companyName}`;
+    const targetUrl = `mailto:sales@luluabusiness.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(messageLines)}`;
+    setEmailUrl(targetUrl);
+    setSubmitted(true);
+
+    if (typeof window !== "undefined") {
+      window.location.href = targetUrl;
     }
   }
 
@@ -603,19 +579,17 @@ export default function HomeContent() {
               {submitted ? (
                 <div className="submission-summary">
                   <div className="summary-icon">✓</div>
-                  <h3 className="summary-title">تم إرسال طلبك إلى الشركة بنجاح</h3>
+                  <h3 className="summary-title">تم تجهيز رسالة البريد الإلكتروني</h3>
                   <p style={{ color: "rgba(6, 36, 59, 0.75)", fontSize: "14px", marginTop: "8px" }}>
-                    رقم الطلب المرجعي: <strong>{submissionReference}</strong>. سيتواصل معك فريق الشركة بعد مراجعة البيانات.
+                    سيتم فتح تطبيق البريد لديك مع تعبئة المستلم والموضوع والتفاصيل تلقائيًا. اضغط الزر أدناه إذا لم يفتح التطبيق.
                   </p>
 
                   <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-whatsapp-direct"
+                    href={emailUrl}
+                    className="btn-email-direct"
                   >
-                    <span>متابعة سريعة عبر واتساب (اختياري)</span>
-                    <span>💬</span>
+                    <span>فتح البريد الإلكتروني</span>
+                    <span>✉</span>
                   </a>
 
                   <div className="summary-box" style={{ marginTop: "20px" }}>
@@ -646,7 +620,6 @@ export default function HomeContent() {
                     type="button"
                     onClick={() => {
                       setSubmitted(false);
-                      setSubmissionError("");
                     }}
                   >
                     تعديل أو إرسال طلب جديد
@@ -654,11 +627,6 @@ export default function HomeContent() {
                 </div>
               ) : (
                 <form className="quote-form-element" onSubmit={handleSubmit}>
-                  {submissionError && (
-                    <p className="form-error" role="alert">
-                      {submissionError}
-                    </p>
-                  )}
                   <div className="form-grid-2">
                     <label className="form-label">
                       <span>الاسم أو اسم المنشأة *</span>
@@ -801,8 +769,8 @@ export default function HomeContent() {
                     <span className="required-legend">
                       الحقول المعلّمة * مطلوبة • لا يُعد هذا الطلب حجزاً نهائياً
                     </span>
-                    <button className="btn-gold-submit" type="submit" disabled={isSubmitting}>
-                      {isSubmitting ? "جارٍ إرسال الطلب..." : "إرسال طلب التسعيرة"} <span>↖</span>
+                    <button className="btn-gold-submit" type="submit">
+                      فتح رسالة طلب التسعيرة <span>↖</span>
                     </button>
                   </div>
                 </form>

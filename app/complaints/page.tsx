@@ -7,8 +7,7 @@ import Footer from "@/components/Footer";
 export default function ComplaintsPage() {
   const [submitted, setSubmitted] = useState(false);
   const [ticketId, setTicketId] = useState("");
-  const [submissionError, setSubmissionError] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [emailUrl, setEmailUrl] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -18,26 +17,32 @@ export default function ComplaintsPage() {
     message: "",
   });
 
-  async function handleSubmit(e: FormEvent) {
+  function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmissionError("");
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "complaint", data: formData }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "تعذر إرسال الشكوى.");
-      setTicketId(result.reference || "");
-      setSubmitted(true);
-    } catch (error) {
-      setSubmissionError(
-        error instanceof Error ? error.message : "تعذر إرسال الشكوى. يرجى المحاولة مرة أخرى.",
-      );
-    } finally {
-      setIsSubmitting(false);
+    const reference = `TKT-${Math.floor(100000 + Math.random() * 900000)}`;
+    const message = [
+      "السلام عليكم، أود تسجيل شكوى أو ملاحظة لدى مؤسسة لؤلؤة الأعمال.",
+      "",
+      `رقم التذكرة المرجعي: ${reference}`,
+      `الاسم / المنشأة: ${formData.name}`,
+      `رقم الجوال: ${formData.phone}`,
+      `البريد الإلكتروني: ${formData.email}`,
+      formData.shipmentNumber ? `رقم الشحنة / البوليصة: ${formData.shipmentNumber}` : "",
+      `نوع الشكوى أو الملاحظة: ${formData.category}`,
+      `التفاصيل: ${formData.message}`,
+      "",
+      "شاكرين لكم، ونرجو التكرم بمراجعة الطلب والرد علينا.",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const subject = `شكوى أو ملاحظة — ${formData.name} — ${reference}`;
+    const targetUrl = `mailto:sales@luluabusiness.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    setTicketId(reference);
+    setEmailUrl(targetUrl);
+    setSubmitted(true);
+
+    if (typeof window !== "undefined") {
+      window.location.href = targetUrl;
     }
   }
 
@@ -197,43 +202,25 @@ export default function ComplaintsPage() {
                         {formData.shipmentNumber}
                       </p>
                     )}
-                    <p>
-                      <strong>حالة التذكرة:</strong> قيد المراجعة والتحقق
-                    </p>
-                    <p>
-                      <strong>المهلة المتوقعة للرد:</strong> خلال 3 إلى 7 أيام
-                      عمل
-                    </p>
+                    <p>تم تجهيز رسالة الشكوى في تطبيق البريد الإلكتروني لديك.</p>
                   </div>
                   <a
-                    href={`https://wa.me/966534565610?text=${encodeURIComponent(
-                      `السلام عليكم، أود متابعة تذكرة الشكوى رقم (${ticketId}) المقدمة باسم: ${formData.name}`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-whatsapp-direct"
+                    href={emailUrl}
+                    className="btn-email-direct"
                   >
-                    <span>متابعة التذكرة عبر واتساب</span>
-                    <span>💬</span>
+                    <span>فتح البريد الإلكتروني</span>
+                    <span>✉</span>
                   </a>
                   <button
                     className="btn-edit"
                     type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setSubmissionError("");
-                    }}
+                    onClick={() => setSubmitted(false)}
                   >
                     تقديم طلب آخر
                   </button>
                 </div>
               ) : (
                 <form className="quote-form-element" onSubmit={handleSubmit}>
-                  {submissionError && (
-                    <p className="form-error" role="alert">
-                      {submissionError}
-                    </p>
-                  )}
                   <div className="form-grid-2">
                     <label className="form-label">
                       <span>الاسم أو المنشأة *</span>
@@ -316,8 +303,8 @@ export default function ComplaintsPage() {
                     <span className="required-legend">
                       الحقول المعلّمة * مطلوبة
                     </span>
-                    <button className="btn-gold-submit" type="submit" disabled={isSubmitting}>
-                      {isSubmitting ? "جارٍ إرسال الشكوى..." : "إرسال الشكوى"} <span>↖</span>
+                    <button className="btn-gold-submit" type="submit">
+                      فتح رسالة الشكوى <span>↖</span>
                     </button>
                   </div>
                 </form>
